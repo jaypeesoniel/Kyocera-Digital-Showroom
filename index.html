@@ -38,7 +38,7 @@ article[data-size=A4] .pic img{margin-top:20px;height:145px}
 .rails{position:absolute;left:-7%;width:114%;bottom:-9%;height:40%;border:1px solid #8097ae4f;border-radius:50%;box-shadow:0 0 0 9px #fdfefe77,0 0 0 10px #8a9db22e;transform:rotate(-1deg)}
 .unit{position:absolute;left:50%;top:0;width:0;height:0;transform-origin:0 0;mix-blend-mode:multiply;pointer-events:none}
 .unit img{position:absolute;height:auto;max-width:none;pointer-events:none}
-.plinth{position:absolute;left:0;top:0;transform:translate(-50%,0);border-radius:50%;background:linear-gradient(#d4dde8,#fff 81%);box-shadow:0 2px 1px #b5c2cf,0 5px 0 #b8c6d3,0 9px 8px #0b2b4f29;border:1px solid #ced8e2}
+.plinth{position:absolute;left:0;top:0;transform:translate(-50%,-46%);border-radius:50%;background:linear-gradient(#d4dde8,#fff 81%);box-shadow:0 2px 1px #b5c2cf,0 5px 0 #b8c6d3,0 9px 8px #0b2b4f29;border:1px solid #ced8e2}
 .plinth:before{content:'';position:absolute;inset:18% 5%;background:radial-gradient(ellipse,#16233478,transparent 71%)}
 .plinth:after{content:'';position:absolute;inset:-1px -1px -3px;border-radius:50%;border-bottom:3px solid #d40333;opacity:var(--accent,0)}
 .browse{display:flex;gap:4px;align-items:center;justify-content:center;position:relative}
@@ -141,7 +141,7 @@ body:has(dialog[open]) #compareBar{visibility:hidden}
 @media(max-width:620px){.scalephoto{width:115px}.pitch .ask{text-align:center}.hero .pitch .ask{padding-left:0;padding-right:0}}
 @media(max-width:350px){.hero .pitch .ask{font-size:12px}.hero .pitch .ask svg{width:14px}}
 .bay{isolation:auto}
-.unit img{mix-blend-mode:multiply}
+.unit{isolation:isolate}.unit img{mix-blend-mode:multiply;z-index:2}.unit img.m4,.unit img.m5{mix-blend-mode:normal}.unit .foot-occlusion{position:absolute;z-index:1;background:#fff;pointer-events:none;border-radius:0 0 1px 1px}
 .rails{display:none}
 
 
@@ -1252,6 +1252,9 @@ const sizes=[null,[565,800,102,592,664],[417,1319,3,1314,1475],[417,800,2,796,89
  [602,265,24,231,371],[602,265,24,231,371],[602,400,83,246,391]];
 const byId=id=>cards.find(c=>c.dataset.id===id),nameOf=c=>c.querySelector('h2').textContent;
 const wheel=$('#wheel'),stage=$('.stage'),front=$('#featuredModel'),pause=$('#pause'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+// Measured feet (left edge, right edge, contact row) in original OEM photo coordinates.
+// A white occlusion layer under the original photo hides only the rear platform behind its opaque body.
+const feet=[null,[104,691,663],[73,1246,1465],[47,756,892],[79,451,410],[14,339,519],[60,396,571],[108,447,599],[165,1371,1698],[352,725,536],[66,372,515],[240,780,914],[240,780,914],[177,715,886],[177,715,886],[26,377,488],[25,249,367],[25,249,367],[84,324,388]];
 const order=[...cards].sort((a,b)=>priceSort(a,b,"low")).map(c=>data(c).n);
 const units=order.map(n=>{
  const source=$('article .m'+n),card=source.closest('article'),unit=document.createElement('div');
@@ -1259,8 +1262,9 @@ const units=order.map(n=>{
  const image=source.cloneNode();image.alt='';image.draggable=false;
  if([6,7,10,16,17].includes(n))image.style.filter='brightness(1.055)';
  if(n==18)image.style.filter='brightness(1.046)';
- unit.append(image);wheel.append(unit);
- return {n,card,unit,image,base:unit.firstChild};
+ const occlusion=document.createElement('div');occlusion.className='foot-occlusion';occlusion.hidden=[4,5].includes(n);
+ unit.append(occlusion,image);wheel.append(unit);
+ return {n,card,unit,image,base:unit.firstChild,occlusion};
 });
 let position=0,selected=0,playing=!motion.matches,stepTimer,frame,visible=true,drag=null,pausedByFocus=false;
 const wrap=x=>(x%18+18)%18;
@@ -1269,10 +1273,11 @@ function fit(){
  width=wheel.clientWidth;height=wheel.clientHeight;
  const rate=Math.min((height-22)/1005,width/1980);
  baseHeight=Math.min(25,rate*128);
- for(const {n,image,base} of units){
-  const [mm,full,left,body,baseline]=sizes[n],ratio=mm*rate/body;
-  Object.assign(image.style,{width:full*ratio+'px',left:-(left+body/2)*ratio+'px',top:-baseline*ratio+'px'});
+ for(const {n,image,base,occlusion} of units){
+  const [mm,full,left,body]=sizes[n],ratio=mm*rate/body,[footLeft,footRight,contact]=feet[n],centre=left+body/2;
+  Object.assign(image.style,{width:full*ratio+'px',left:-centre*ratio+'px',top:-contact*ratio+'px'});
   Object.assign(base.style,{width:(mm+128)*rate+'px',height:baseHeight+'px'});
+  Object.assign(occlusion.style,{left:(footLeft-centre)*ratio+'px',width:(footRight-footLeft)*ratio+'px',top:-baseHeight*.52+'px',height:baseHeight*.52+'px'});
  }
  draw(position)
 }
@@ -1283,7 +1288,7 @@ function draw(x){
   if(dist>=1.71){unit.hidden=true;return}
   unit.hidden=false;
   const theta=d*.97,depth=(1-Math.cos(theta))/.435;
-  const X=Math.sin(theta)*width*.385,Y=height-Math.max(height*.088,baseHeight+8)-depth*height*.114;
+  const X=Math.sin(theta)*width*.385,Y=height-Math.max(height*.088,baseHeight*.54+8)-depth*height*.114;
   const scale=1-depth*.185;
   unit.style.transform='translate3d('+X+'px,'+Y+'px,0) scale('+scale+')';
   unit.style.zIndex=String(Math.round(100-depth*30));
