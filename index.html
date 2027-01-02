@@ -1204,7 +1204,7 @@ if(!c.hidden)visible++;grid.append(c)});
 $('#count').textContent=visible+' model'+(visible==1?'':'s');$('#empty').hidden=!!visible}
 buttons.forEach(b=>{b.ariaPressed='false';b.onclick=()=>{let on=b.ariaPressed;for(let a of b.parentNode.children)a.ariaPressed='false';b.ariaPressed=String(on!='true');refresh()}});
 q.oninput=refresh;document.querySelectorAll('main select').forEach(s=>s.onchange=refresh);
-document.querySelectorAll('.clear').forEach(b=>b.onclick=()=>{q.value='';buttons.forEach(b=>b.ariaPressed='false');document.querySelectorAll('main select').forEach(s=>s.selectedIndex=0);refresh()});
+document.querySelectorAll('.clear').forEach(b=>b.onclick=()=>{q.value='';buttons.forEach(b=>b.ariaPressed='false');document.querySelectorAll('main select:not([data-payment-mode])').forEach(s=>s.selectedIndex=0);refresh()});
 function route(){let c=cards.find(x=>x.dataset.id===location.hash.slice(1));if(!c){modal.close();return}
 $('#model').textContent=c.dataset.family+' '+c.querySelector('h2').textContent;
 let copy=c.querySelector('.spec').cloneNode(true);copy.hidden=false;$('#inside').replaceChildren(c.querySelector('.pic').cloneNode(true),copy);
