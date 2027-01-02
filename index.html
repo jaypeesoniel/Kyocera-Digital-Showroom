@@ -495,7 +495,7 @@ footer{padding:20px 0;border-top:1px solid var(--edge);margin:0 0 24px}
 <div class="hero">
  <div class="pitch">
  <label for="q">Product catalogue</label>
- <h1>Find the right Kyocera<br>printer for your business.<span>Explore Kyocera multifunction printers · Copy, Print, Scan</span></h1>
+ <h1>Find the right<br>printer for your business.<span>Explore Kyocera multifunction printers · Copy, Print, Scan</span></h1>
  <button class="ask" id="priceHero">Ask about current prices &amp; stock <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
  </div>
  <section class="stage" aria-label="Featured machines" aria-roledescription="carousel">
@@ -798,7 +798,7 @@ footer{padding:20px 0;border-top:1px solid var(--edge);margin:0 0 24px}
 <template id="askTemplate"><button class="ask" id="modelAsk">Ask about current prices &amp; stock <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></template>
 <script>
 const $=s=>document.querySelector(s),cards=[...document.querySelectorAll('article')],buttons=[...document.querySelectorAll('.line button')],q=$('#q'),modal=$('dialog'),sorter=$('#sort'),grid=$('#grid');
-const book=[null,[63000,37800,150,0,16000,0,0,527,455,0,0],[78000,50760,100,0,12000,0,0,412,437,50,0],[80000,65880,100,0,12000,0,0,412,437,50,0],[207000,129600,300,0,15000,0,0,585,688,50,0],[328000,255000,200,0,30000,1,20000,665,790,0,0,0],[126000,89640,300,0,12500,0,0,476,575,75,0],[273600,199800,500,0,40000,0,0,495,610,100,0],[57600,38880,100,0,2800,1,2400,429,495,50,0,0],[90000,48600,100,0,4000,1,3000,429,495,50,0,0],[120000,77760,200,0,7000,1,5000,577.5,571.5,100,0,0],[216700,146880,600,0,20000,0,0,696,683,0,0],[258000,191760,600,0,35000,0,0,696,683,0,0],[396000,204000,600,0,40000,0,0,665,790,0,0],[564000,295800,600,0,40000,0,0,665,790,0,0],[241200,145800,200,0,12000,1,6000,590,688,50,0,0],[470000,363120,600,0,30000,1,20000,665,790,0,0,0],[880000,579360,600,0,40000,1,24000,665,790,0,0,0],[876000,579360,600,0,40000,1,24000,665,790,0,0,0]];
+const book=[null, [63000, 37800, 150, 8139.28, 16000, 0, 0, 527, 455, 0, 3000], [78000, 50760, 100, 7013.39, 12000, 0, 0, 412, 437, 50, 3600], [80000, 65880, 100, 7013.39, 12000, 0, 0, 412, 437, 50, 3600], [207000, 129600, 300, 8910.71, 15000, 0, 0, 585, 688, 50, 3000], [328000, 255000, 200, 11830.35, 30000, 21767.85, 20000, 665, 790, 0, 30000, 20000], [126000, 89640, 300, 8139.28, 12500, 0, 0, 476, 575, 75, 6000], [273600, 199800, 500, 16846.43, 40000, 0, 0, 495, 610, 100, 11000], [57600, 38880, 100, 3738.39, 2800, 5489.28, 2400, 429, 495, 50, 1200, 1200], [90000, 48600, 100, 4907.14, 4000, 5740.17, 3000, 429, 495, 50, 1200, 1200], [120000, 77760, 200, 8707.14, 7000, 8896.42, 5000, 577.5, 571.5, 100, 3500, 2500], [216700, 146880, 600, 8873.21, 20000, 0, 0, 696, 683, 0, 14000], [258000, 191760, 600, 15332.14, 35000, 0, 0, 696, 683, 0, 29000], [396000, 204000, 600, 17338.39, 40000, 0, 0, 665, 790, 0, 40000], [564000, 295800, 600, 17338.39, 40000, 0, 0, 665, 790, 0, 40000], [241200, 145800, 200, 5375.9, 12000, 8925, 6000, 590, 688, 50, 3000, 1500], [470000, 363120, 600, 11357.14, 30000, 21483.92, 20000, 665, 790, 0, 30000, 20000], [880000, 579360, 600, 14811.6, 40000, 24891.07, 24000, 665, 790, 0, 40000, 24000], [876000, 579360, 600, 14811.6, 40000, 24891.07, 24000, 665, 790, 0, 40000, 24000]];
 const num=(v,p=0)=>v.toLocaleString('en-PH',{minimumFractionDigits:p,maximumFractionDigits:p}),
  money=(v,p=0)=>v==null?'Quote required':'₱'+num(v,p),cpp=v=>money(v,3), data=c=>c.catalog;
 for(let c of cards){
@@ -938,8 +938,12 @@ function setupPhotos(){
   new ResizeObserver(()=>{if(box.clientWidth)scalePhoto(c,box,Math.min(box.clientWidth/680,box.clientHeight/1005))}).observe(box)
  }
 }
+function toner(d,low){
+ if(d.n===8&&low)return {...d,k:3028.57,yk:1250,col:3781.24,yc:1250};
+ return d
+}
 const cash=v=>money(v,Math.abs(v-Math.round(v))>.001?2:0),rnd=n=>Math.round(n*100)/100;
-const preview='Prices are planning estimates and may change without prior notice. Please confirm the current price, bundle and stock before ordering.';
+const preview='Preview only. Prices may change without prior notice. Please confirm the current price and stock with me before ordering.';
 function setupOptions(c){
  const d=data(c),n=d.n,ta=c.dataset.family==='TASKalfa',large=ta&&n!==1,mid=[11,12].includes(n);
  Object.assign(d,{ta,large,opts:[],raw:'',alerts:[],notes:[]});
@@ -979,7 +983,7 @@ function setupOptions(c){
   add('ssd',n===15?'HD-6':'HD-17',n===15?'32 GB SSD':'64 GB SSD',n===15?47400:n===4?49600:47300);
   add('ssd',n===15?'HD-7':'HD-18',n===15?'128 GB SSD':'256 GB SSD',n===15?49650:49600)
  }
- for(let color of d.col?['Black','Cyan','Magenta','Yellow']:['Black'])add('ink',color+' toner','Extra '+color.toLowerCase()+' toner'+(n===8?' · high yield':''),0,0,10)
+ for(let color of d.col?['Black','Cyan','Magenta','Yellow']:['Black'])add('ink',color+' toner','Extra '+color.toLowerCase()+' toner'+(n===8?' · high yield':''),rnd((color==='Black'?d.k:d.col)*1.12),0,10)
 }
 cards.forEach(setupOptions);
 const active=d=>d.opts.filter(o=>o.q), has=(d,g)=>active(d).find(o=>o.group===g),cart=c=>active(data(c)).map(o=>o.id+(o.bridge?' + '+o.bridge:'')+(o.q>1?' × '+o.q:'')).join(', ');
@@ -998,9 +1002,13 @@ function pickItem(d,o,n){
 }
 function summary(c){
  const d=data(c);
- const alerts=[...d.alerts];if(active(d).some(o=>o.group==='ink'))alerts.push('Extra toner price requires a quotation and is not included in the subtotal.');if(active(d).some(o=>o.id==='DF-7120'))alerts.push('DF-7120 bridge, compatibility and package price must be confirmed.');
+ const alerts=[...d.alerts];if(active(d).some(o=>o.id==='DF-7120'))alerts.push('DF-7120 bridge, compatibility and package price must be confirmed.');
  const machine=machinePrice(d),extra=rnd(active(d).reduce((a,o)=>a+accessoryUnit(o)*o.q,0));if(machine==null)alerts.push('Selected installment term is not listed for this model. Please request a quotation.');
  return {...d,alerts,c,machine,extra,total:machine==null?null:rnd(machine+extra),wireless:d.wifi||!!has(d,'wifi'),adf:d.feed||has(d,'feed')?.sheets||0,paper:d.input+active(d).filter(o=>o.group==='tray').reduce((a,o)=>a+o.q*o.sheets,0)}
+}
+function cycle(d,low=false){
+ const x=toner(d,low),mono=x.k/x.yk*(1-x.sk/x.life);
+ return {...x,mono,full:x.col?mono+3*x.col/x.yc*(1-x.sc/x.life):null}
 }
 function matchSpecs(c,raw){
  reset(c);const d=data(c),n=d.n,w=d.alerts,note=d.notes;d.raw=raw;
@@ -1089,18 +1097,29 @@ function matchSpecs(c,raw){
 }
 function costPanel(cs){
  const part=make('details','','foldCost'),area=make('div','','rates');
- part.append(make('summary','Toner & cost per page'));
- for(const c of cs){
-  const d=data(c),section=make('section',''),list=make('dl','');
-  const line=(k,v)=>{const row=make('div','');row.append(make('dt',k),make('dd',v));list.append(row)};
-  section.append(make('h4',nameOf(c)),list);
-  line('Black replacement toner',num(d.yk)+' pages · request current price');
-  if(d.col)line('Cyan, magenta, yellow',num(d.yc)+' pages each · request current price');
-  line('First-cycle cost per page','Available on request; confirm included starter toner, yield and pricing.');
-  area.append(section);
+ part.append(make('summary','Toner prices & average cost per page'));
+ let low=false;
+ if(cs.some(c=>data(c).n===8)){
+  const select=make('select','');select.add(new Option('MA2100cwfx · high yield'));select.add(new Option('MA2100cwfx · low yield'));select.onchange=()=>{low=!!select.selectedIndex;paint()};part.append(select)
  }
- const end=make('div','Rated toner yields depend on coverage and use. Actual delivered bundle and consumables pricing require confirmation. ','fine'),link=make('button','Request first-cycle estimate','linkBtn');
- link.onclick=()=>ask(cs);end.append(link);part.append(area,end);return part
+ function paint(){
+  area.replaceChildren();
+  const xs=cs.map(c=>cycle(data(c),low));
+  xs.forEach((x,i)=>{
+   const section=make('section',''),list=make('dl','');
+   function line(k,v,key){let row=make('div','');if(key){let scores=xs.map(y=>y[key]).filter(Number.isFinite);if(x[key]===Math.min(...scores)&&Math.max(...scores)>x[key])row.className='fav'}
+    row.append(make('dt',k),make('dd',v));list.append(row)}
+   section.append(make('h4',nameOf(cs[i])+' · First '+num(x.life)+' pages'),list);
+   line('Included starter',num(x.sk)+' black'+(x.col?' · '+num(x.sc)+' per color':'')+' pages');
+   line('Black toner',money(x.k,2)+' / '+num(x.yk)+' pages');
+   if(x.col)line('Cyan, magenta, yellow',money(x.col,2)+' each / '+num(x.yc)+' pages each');
+   line('Average B&W CPP',cpp(x.mono),'mono');
+   if(x.col)line('Average full-color CPP',cpp(x.full),'full');
+   area.append(section)
+  })
+ }
+ paint();
+ let end=make('div','Starter toner included; shown yields and pricing are planning estimates. Toner prices and average CPP are VAT-exclusive, plus 12% VAT. Confirm the actual starter bundle and current toner price; actual yield may vary. ','fine'),link=make('button','Ask about toner & availability','linkBtn');link.onclick=()=>ask(cs);end.append(link);part.append(area,end);return part
 }
 function matcher(cs,update){
  const root=make('details','','pasteBox'),area=make('textarea',''),btn=make('button','Auto-add matching options','apply'),report=make('div','','report');
@@ -1129,7 +1148,7 @@ function reflect(c){
 function paintAccessoryAmount(o,amount){
  amount.replaceChildren();if(!paymentTerm&&!['ink','table'].includes(o.group))amount.append(make('s','SRP '+cash(o.price)));
  const prefix=o.group==='table'?'Price ':o.group==='ink'?'':paymentTerm?'SRP ':'COD ';
- const val=true&&o.group==='ink'?'Request price':prefix+cash(accessoryUnit(o))+(o.max>1?' ea.':'');
+ const val=false&&o.group==='ink'?'Request price':prefix+cash(accessoryUnit(o))+(o.max>1?' ea.':'');
  amount.append(make('b',val))
 }
 function detailCost(c,node){
@@ -1146,12 +1165,12 @@ function detailCost(c,node){
  go.dataset.up=up?'1':'';go.textContent=up?'Options ↑':'View specs ↓'};
  price.onclick=()=>receipt.scrollIntoView({block:'center'});
  quick.append(price,go);node.before(quick,box);heading.append(make('h3','Build your package'),clear);box.append(heading);
- box.append(make('div','Included · '+['Starter toner · confirm actual yield',d.feed?'ADF':'',d.wifi?'Wi-Fi':'',d.n!==1?'Duplex printing':''].filter(Boolean).join(' · '),'fine'));
+ box.append(make('div','Included · '+['Starter toner',d.feed?'ADF':'',d.wifi?'Wi-Fi':'',d.n!==1?'Duplex printing':''].filter(Boolean).join(' · '),'fine'));
  const helper=matcher([c],paint),list=make('div','','options'),more=make('details','','more'),ink=make('details','','more');
  more.append(make('summary','More accessories'));ink.append(make('summary','Add extra toner'));
  const labels=[],warn=make('div','','attention'),receipt=make('div','','receipt');
  receipt.setAttribute('aria-live','polite');
- box.append(helper,make('div','Machine-installed accessories: 10% discount for COD; full SRP for credit card installment. Tables and pedestals are always full list price. Extra toner requires a current quotation and is excluded from the subtotal. Tap a picture to enlarge it.','fine'),list);
+ box.append(helper,make('div','Machine-installed accessories: 10% discount for COD; full SRP for credit card installment. Tables and pedestals are always full list price. Extra toner is priced separately. Tap a picture to enlarge it.','fine'),list);
  for(const o of d.opts){
   const row=make('div','','opt'),name=make('label','','optName'),amount=make('div','','optPrice'),multi=o.max>1,field=make(multi?'select':'input','');
   field.id='option-'+d.n+'-'+labels.length;name.htmlFor=field.id;field.dataset.code=o.id;field.setAttribute('aria-label',o.id+' '+o.label);
@@ -1187,7 +1206,7 @@ function detailCost(c,node){
   price.textContent=lbl+' · '+cash(x.total)+' ↓';
   function line(k,v,cls=''){let l=make('div','',cls);l.append(make('span',k),make('b',cash(v)));receipt.append(l)}
   line(nameOf(c)+' · machine '+paymentLabel(),x.machine);
-  for(const o of active(d)){if(o.group==='ink'){const l=make('div','');l.append(make('span',o.id+' × '+o.q),make('b','Quote required'));receipt.append(l)}else line(o.id+(o.bridge?' + '+o.bridge:'')+(o.q>1?' × '+o.q:''),rnd(accessoryUnit(o)*o.q));}
+  for(const o of active(d))line(o.id+(o.bridge?' + '+o.bridge:'')+(o.q>1?' × '+o.q:''),rnd(accessoryUnit(o)*o.q));
   line(lbl+' · VAT included',x.total,'finalPrice');if(paymentTerm&&x.total!==null){line('Estimated per month · '+paymentTerm+' months',monthlyPrice(x.total),'monthlyLine');receipt.append(make('p','Assumes the selected package is financed together. Confirm eligible card, actual terms and any charges before ordering.','termFine'))}reflect(c)
  }
  paint()
@@ -1398,7 +1417,7 @@ let pref={priority:'total',advice:true,a3:false,adf:false,wifi:false,color:false
 function compareOptions(cfg,cs){
  cfg.replaceChildren();const area=make('div','','setup'),controls=make('div','','checks');
  const sel=make('select','');sel.setAttribute('aria-label','Recommend by');
- for(let [v,k] of Object.entries({total:'Lowest package total',life:'Longest drum life',ppm:'Fastest printing'}))sel.add(new Option(k,v));
+ for(let [v,k] of Object.entries({total:'Lowest package total',life:'Longest drum life',ppm:'Fastest printing',avg:'Lowest average CPP'}))sel.add(new Option(k,v));
  sel.value=pref.priority;sel.onchange=()=>{pref.priority=sel.value;paint()};controls.append(sel);
  for(let [k,v] of Object.entries({advice:'Show recommendation',a3:'A3',adf:'ADF',wifi:'Wi-Fi',color:'Color printing'})){
   const label=make('label',''),cb=make('input','');cb.type='checkbox';cb.checked=pref[k];cb.name=k;
@@ -1417,10 +1436,10 @@ function advise(xs,s){
  const box=make('section','','advice'),add=v=>box.append(make('div',v,'why'));
  const eligible=xs.filter(x=>!x.alerts.length&&(!s.color||x.col)&&(!s.a3||x.a3)&&(!s.adf||x.adf)&&(!s.wifi||x.wireless));
  if(!eligible.length){add('Review requirements or select other models. No complete match found.');return box}
- const score=x=>s.priority==='total'?x.total:-x[s.priority];
+ const score=x=>s.priority==='avg'?Math.round(cycle(x)[s.color?'full':'mono']*1000):s.priority==='total'?x.total:-x[s.priority];
  eligible.sort((a,b)=>score(a)-score(b));let best=eligible[0],winners=eligible.filter(x=>score(x)===score(best));
  box.append(make('div',eligible.length===1?'Only matching package':winners.length>1?'Joint leaders':'Recommended','kicker'),make('b',winners.map(x=>nameOf(x.c)).join(' & ')));
- add(({life:'Longest drum life',ppm:'Fastest A4 printing',total:'Lowest package total'})[s.priority]+' among matching packages. '+(best.raw?'Confirm all pasted specifications before ordering.':''));
+ add(({avg:'Lowest first-cycle '+(s.color?'color':'B&W')+' CPP',life:'Longest drum life',ppm:'Fastest A4 printing',total:'Lowest package total'})[s.priority]+' among matching packages. '+(best.raw?'Confirm all pasted specifications before ordering.':''));
  for(const y of xs){
   if(y===best)continue;
   if(!eligible.includes(y)){add(nameOf(y.c)+' · '+(y.alerts.length?y.alerts.join(' '):'Does not meet the selected filters.'));continue}
