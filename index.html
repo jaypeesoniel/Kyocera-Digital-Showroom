@@ -1264,14 +1264,15 @@ const units=order.map(n=>{
 });
 let position=0,selected=0,playing=!motion.matches,stepTimer,frame,visible=true,drag=null,pausedByFocus=false;
 const wrap=x=>(x%18+18)%18;
-let width,height;
+let width,height,baseHeight;
 function fit(){
  width=wheel.clientWidth;height=wheel.clientHeight;
  const rate=Math.min((height-22)/1005,width/1980);
+ baseHeight=Math.min(25,rate*128);
  for(const {n,image,base} of units){
   const [mm,full,left,body,baseline]=sizes[n],ratio=mm*rate/body;
   Object.assign(image.style,{width:full*ratio+'px',left:-(left+body/2)*ratio+'px',top:-baseline*ratio+'px'});
-  Object.assign(base.style,{width:(mm+128)*rate+'px',height:Math.min(25,rate*128)+'px'});
+  Object.assign(base.style,{width:(mm+128)*rate+'px',height:baseHeight+'px'});
  }
  draw(position)
 }
@@ -1282,7 +1283,7 @@ function draw(x){
   if(dist>=1.71){unit.hidden=true;return}
   unit.hidden=false;
   const theta=d*.97,depth=(1-Math.cos(theta))/.435;
-  const X=Math.sin(theta)*width*.385,Y=height-(height*.088)-depth*height*.114;
+  const X=Math.sin(theta)*width*.385,Y=height-Math.max(height*.088,baseHeight+8)-depth*height*.114;
   const scale=1-depth*.185;
   unit.style.transform='translate3d('+X+'px,'+Y+'px,0) scale('+scale+')';
   unit.style.zIndex=String(Math.round(100-depth*30));
